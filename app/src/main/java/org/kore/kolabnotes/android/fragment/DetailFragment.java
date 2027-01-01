@@ -1389,7 +1389,7 @@ public class DetailFragment extends Fragment implements OnAccountSwitchedListene
         if(note != null && !accountGotChanged){
             Notebook book = notebookRepository.getByUID(activeAccountRepository.getActiveAccount().getAccount(), activeAccountRepository.getActiveAccount().getRootFolder(), noteRepository.getUIDofNotebook(activeAccountRepository.getActiveAccount().getAccount(), activeAccountRepository.getActiveAccount().getRootFolder(), note.getIdentification().getUid()));
 
-            if(book.isShared()){
+            if(book != null && book.isShared()){
                 if(!((SharedNotebook)book).isNoteModificationAllowed()){
                     Toast.makeText(activity, R.string.no_change_permissions, Toast.LENGTH_LONG).show();
                     return;
